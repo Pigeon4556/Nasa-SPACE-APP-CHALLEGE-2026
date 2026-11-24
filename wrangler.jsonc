@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves this static site. No build step: the folder is uploaded as-is,
+// minus the files listed in .assetsignore. worker/index.js only runs for videos and narration,
+// to answer byte-range requests (needed for video on iPhones). Deploy with `npx wrangler deploy`.
+{
+  "name": "rocket-raccoons",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/videos/*", "/audio/*"]
+  }
+}

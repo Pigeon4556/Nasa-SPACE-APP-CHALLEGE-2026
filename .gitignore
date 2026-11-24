@@ -1,0 +1,11 @@
+# Windows download tags
+*:Zone.Identifier
+# Python
+__pycache__/
+# Wrangler local state
+.wrangler/
+# Narration tool environment
+.tts/
+# Video tool cache (recordings, separated stems, originals)
+tools/.video-cache/
+audio/.progress.json

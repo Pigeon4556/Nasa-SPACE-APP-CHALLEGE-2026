@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Cards for Classrooms | Rocket Raccoons</title>
+<meta name="description" content="Printable mission cards for the 13 machines in Rocket Raccoons: key facts, a quiz question with its answer, and NASA sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ffb25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--void:#05060d;--ember:#ffb25c;--signal:#bfe9ff;--dust:#aeb7da;--line:rgba(191,233,255,.18);--d:'Bricolage Grotesque',Arial,sans-serif;--b:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--void);color:#e8ecff;font:400 1.05rem/1.55 var(--b);padding:40px clamp(16px,5vw,64px)}
+a{color:var(--signal)}
+header{max-width:60em;margin-bottom:32px}
+.back{font:500 .95rem var(--d);text-decoration:none}
+h1{font:800 clamp(2rem,6vw,3.4rem)/1 var(--d);letter-spacing:-.03em;margin:18px 0 12px}
+header p{color:#c9d1f0;max-width:40em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:24px 0 8px;max-width:72em}
+.how div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#0b1030}
+.how b{display:block;font:800 1rem var(--d);color:var(--ember);margin-bottom:4px}
+button.print{margin-top:18px;font:800 1rem var(--d);padding:12px 22px;border-radius:99px;border:0;background:var(--signal);color:var(--void);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;background:linear-gradient(180deg,#0e1330,#080b1c);break-inside:avoid}
+.card .k{font:800 .72rem var(--d);letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.card h2{font:800 1.45rem/1.1 var(--d);margin:8px 0 4px}
+.card .tag{font-style:italic;color:#c9d1f0}
+.card ul{margin:12px 0;padding-left:18px;font-size:.95rem}
+.card li{margin-bottom:4px}
+.card li b{font-family:var(--d)}
+.q{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;font-size:.95rem}
+.q b{font-family:var(--d)}
+.q ol{margin:6px 0 6px 20px;padding:0}
+.ans{color:var(--dust);font-size:.9rem}
+.src{font:500 .8rem var(--d);color:var(--dust);margin-top:10px;word-break:break-all}
+footer{margin-top:40px;font:500 .85rem var(--d);color:var(--dust)}
+@media print{
+ body{background:#fff;color:#000;padding:0}
+ a{color:#000}
+ .back,button.print{display:none}
+ .card{background:#fff;border:1px solid #999;color:#000}
+ .card .k,.how b{color:#000}
+ .card .tag,.ans,.src,header p,footer{color:#333}
+ .how div{background:#fff;border-color:#999}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="./">← Back to Rocket Raccoons</a>
+<h1>Mission cards for classrooms</h1>
+<p>One card per machine, ready to print. Each card has the machine's key facts, one question with its answer, and the NASA page the facts come from. Pair a card with its story on the site: students listen to Comet read the machine's own story, then use the card to discuss and check.</p>
+<div class="how">
+<div><b>1 · Listen</b>Play a story with Comet, or watch its one-minute film.</div>
+<div><b>2 · Discuss</b>What job was the machine built for? What surprised you?</div>
+<div><b>3 · Check</b>Answer the card's question, then the Mission check on the site.</div>
+<div><b>4 · Map it</b>Find the machine on the Explore globes and the timeline.</div>
+</div>
+<button class="print" type="button" onclick="print()">Print the cards</button>
+</header>
+<main class="cards" id="cards"></main>
+<footer>Built for the NASA hackathon. Not affiliated with or endorsed by NASA. Mission facts and imagery courtesy of NASA.</footer>
+<script src="data/stories.js"></script>
+<script>
+(function () {
+  function h(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+  var W = {moon: 'The Moon', mars: 'Mars', deep: 'Deep space'}, S = {resting: 'Resting', orbiting: 'Orbiting', travelling: 'Still travelling'};
+  document.getElementById('cards').innerHTML = window.RR_STORIES.map(function (t) {
+    var z = t.quiz;
+    return '<article class="card"><span class="k">' + W[t.world] + ' · ' + S[t.status] + '</span><h2>' + h(t.title) + '</h2><p class="tag">' + h(t.tagline) + '</p>' +
+      '<ul>' + t.howItWorked.concat(t.whatItTaught).slice(0, 5).map(function (f) { return '<li><b>' + h(f.label) + ':</b> ' + h(f.text) + '</li>' }).join('') + '</ul>' +
+      (z ? '<div class="q"><b>Question:</b> ' + h(z.q) + '<ol type="A">' + z.a.map(function (a) { return '<li>' + h(a) + '</li>' }).join('') + '</ol><p class="ans">Answer: ' + 'ABC'[z.ok] + '. ' + h(z.why) + '</p></div>' : '') +
+      '<p class="src">Source: ' + t.resources.map(function (u) { return '<a href="' + h(u) + '">' + h(u.replace(/^https?:\/\//, '')) + '</a>' }).join(', ') + '</p>' +
+      '<p class="src"><a href="./#' + t.id + '">Open the story →</a></p></article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

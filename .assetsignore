@@ -1,0 +1,19 @@
+# Never served: repo, tooling and working files
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+CLAUDE_CODE_PROMPT.md
+tests
+help
+master
+rocket-raccoons-site
+*:Zone.Identifier
+tools
+.tts
+audio/.progress.json
+README.md
+worker
+SUBMISSION.md
